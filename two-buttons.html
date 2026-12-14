@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Tactile Buttons</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --border: #262b36;
+      --text: #e6e9ef;
+      --muted: #8b93a7;
+      --primary: #3b82f6;
+      --primary-shadow: #1d4ed8;
+      --accent: #10b981;
+      --accent-shadow: #047857;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-alpha {
+      background: var(--primary);
+      box-shadow: 0 5px 0 var(--primary-shadow);
+    }
+
+    .btn-beta {
+      background: var(--accent);
+      box-shadow: 0 5px 0 var(--accent-shadow);
+    }
+
+    button:hover {
+      filter: brightness(1.06);
+    }
+
+    button:active {
+      transform: translateY(4px);
+    }
+
+    .btn-alpha:active {
+      box-shadow: 0 1px 0 var(--primary-shadow);
+    }
+
+    .btn-beta:active {
+      box-shadow: 0 1px 0 var(--accent-shadow);
+    }
+
+    .status {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .status strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Two Tactile Buttons</h1>
+    <p class="subtitle">Press either button to test state and counter updates.</p>
+
+    <div class="button-row">
+      <button class="btn-alpha" id="btnAlpha" type="button">Alpha (<span id="countAlpha">0</span>)</button>
+      <button class="btn-beta" id="btnBeta" type="button">Beta (<span id="countBeta">0</span>)</button>
+    </div>
+
+    <p class="status" id="status">Last pressed: <strong>None</strong></p>
+  </main>
+
+  <script>
+    let alphaCount = 0;
+    let betaCount = 0;
+
+    const countAlpha = document.getElementById("countAlpha");
+    const countBeta = document.getElementById("countBeta");
+    const status = document.getElementById("status");
+
+    document.getElementById("btnAlpha").addEventListener("click", () => {
+      alphaCount += 1;
+      countAlpha.textContent = alphaCount;
+      status.innerHTML = "Last pressed: <strong>Alpha</strong>";
+    });
+
+    document.getElementById("btnBeta").addEventListener("click", () => {
+      betaCount += 1;
+      countBeta.textContent = betaCount;
+      status.innerHTML = "Last pressed: <strong>Beta</strong>";
+    });
+  </script>
+</body>
+</html>
